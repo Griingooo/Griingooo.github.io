@@ -16,7 +16,7 @@ small{color:#555}
 <h1>Devenir testeur de SoftPurge</h1>
 <p>SoftPurge repère les applications indésirables et les logiciels espions sur un téléphone Android. Aidez-moi à la tester avant sa sortie sur Google Play : c'est gratuit et prend deux minutes.</p>
 
-<p class="note"><strong>Important :</strong> faites les deux étapes depuis votre téléphone Android, avec <strong>le même compte Gmail</strong> que celui de votre Play Store.</p>
+<p class="note"><strong>Important :</strong> faites les deux étapes depuis votre téléphone Android. Les boutons s'ouvrent dans Chrome : si Google demande un compte, <strong>choisissez celui de votre téléphone</strong> dans la liste, sans retaper de mot de passe.</p>
 
 <ol>
 <li><strong>Rejoignez le groupe des testeurs</strong><br>
@@ -32,6 +32,18 @@ Ouvrez-la de temps en temps et ne quittez pas le programme : c'est la condition 
 <p><small>L'application n'apparaît pas encore dans la recherche du Play Store : elle n'est accessible qu'après ces deux étapes. Si le lien affiche « application introuvable », patientez quelques heures ou vérifiez que vous utilisez le même compte Gmail.</small></p>
 
 <p>Un problème, une idée ? Écrivez-moi : <a href="mailto:alexisbttn.pro@gmail.com?subject=Test%20SoftPurge">alexisbttn.pro@gmail.com</a></p>
+
+<script>
+// Camera apps open QR links in a browser that does not know the phone's Google account.
+// On Android, send both buttons to Chrome, which offers the phone's account without a password.
+if (/Android/i.test(navigator.userAgent)) {
+  document.querySelectorAll('a.btn').forEach(function (a) {
+    var url = a.href;
+    a.href = 'intent://' + url.replace(/^https:\/\//, '') +
+      '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
+  });
+}
+</script>
 
 <div class="qr">
 <img src="testeurs-qr.svg" alt="QR code vers cette page : griingooo.github.io/testeurs">
